@@ -1,0 +1,138 @@
+<div class="pedidos">
+  <div class="header">
+    <div>
+      <h1> Gestión de Pedidos</h1>
+      <p>Administra y sigue los pedidos de FutbolShop</p>
+    </div>
+    <button (click)="recargarPedidos()" class="btn-reload">🔄 Actualizar</button>
+  </div>
+
+  <!-- Mensajes -->
+  <div *ngIf="mensaje" [class]="'mensaje ' + (mensaje.includes('ok') ? 'mensaje-success' : 'mensaje-error')">
+    {{ mensaje }}
+  </div>
+
+  <!-- Estadísticas rápidas -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-info">
+        <h3>{{ getTotalPedidos() }}</h3>
+        <p>Total Pedidos</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <h3>${{ getTotalIngresos() | number:'1.0-0' }}</h3>
+        <p>Ingresos Totales</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <h3>{{ getPedidosHoy() }}</h3>
+        <p>Pedidos Hoy</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <label>Filtrar por estado:</label>
+    <select [(ngModel)]="filtroEstado" (change)="getPedidosFiltrados()">
+      <option value="todos">Todos los estados</option>
+      <option value="pendiente">Pendiente</option>
+      <option value="confirmado">Confirmado</option>
+      <option value="enviado">Enviado</option>
+      <option value="entregado">Entregado</option>
+      <option value="cancelado">Cancelado</option>
+    </select>
+    <span class="contador">{{ getPedidosFiltrados().length }} pedidos</span>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div *ngIf="cargando" class="loading">
+        <p>🔄 Cargando pedidos...</p>
+      </div>
+
+      <div *ngIf="!cargando && getPedidosFiltrados().length === 0" class="empty-state">
+        <p>📭 No hay pedidos {{ filtroEstado !== 'todos' ? 'con estado ' + filtroEstado : '' }}</p>
+      </div>
+
+      <div *ngIf="!cargando && getPedidosFiltrados().length > 0" class="pedidos-list">
+        <div *ngFor="let pedido of getPedidosFiltrados()" class="pedido-card">
+          <div class="pedido-header">
+            <div class="pedido-info">
+              <h3>Pedido #{{ pedido.id }}</h3>
+              <span class="fecha">{{ pedido.fecha_pedido | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <div class="pedido-estado">
+              <span [class]="'estado ' + getColorEstado(pedido.estado)">
+                {{ getIconoEstado(pedido.estado) }} {{ pedido.estado | uppercase }}
+              </span>
+            </div>
+          </div>
+
+          <div class="pedido-detalles">
+            <div class="detalle">
+              <strong>Cliente:</strong> 
+              <span>Usuario #{{ pedido.usuario_id }}</span>
+            </div>
+            <div class="detalle">
+              <strong>Total:</strong>
+              <span class="precio">${{ pedido.total }}</span>
+            </div>
+            <div class="detalle">
+              <strong>Método de pago:</strong>
+              <span>{{ getIconoMetodoPago(pedido.metodo_pago) }} {{ pedido.metodo_pago }}</span>
+            </div>
+            <div class="detalle">
+              <strong>Dirección:</strong>
+              <span class="direccion">{{ pedido.direccion_envio }}</span>
+            </div>
+          </div>
+
+          <div class="pedido-actions">
+            <div class="estados-rapidos">
+              <strong>Cambiar estado:</strong>
+              <div class="botones-estado">
+                <button 
+                  *ngIf="pedido.estado !== 'pendiente'"
+                  (click)="cambiarEstado(pedido, 'pendiente')"
+                  class="btn btn-estado btn-pendiente">
+                   Pendiente
+                </button>
+                <button 
+                  *ngIf="pedido.estado !== 'confirmado'"
+                  (click)="cambiarEstado(pedido, 'confirmado')"
+                  class="btn btn-estado btn-confirmado">
+                   Confirmar
+                </button>
+                <button 
+                  *ngIf="pedido.estado !== 'enviado' && pedido.estado !== 'entregado' && pedido.estado !== 'cancelado'"
+                  (click)="cambiarEstado(pedido, 'enviado')"
+                  class="btn btn-estado btn-enviado">
+                   Enviar
+                </button>
+                <button 
+                  *ngIf="pedido.estado !== 'entregado' && pedido.estado !== 'cancelado'"
+                  (click)="cambiarEstado(pedido, 'entregado')"
+                  class="btn btn-estado btn-entregado">
+                   Entregado
+                </button>
+                <button 
+                  *ngIf="pedido.estado !== 'cancelado'"
+                  (click)="cambiarEstado(pedido, 'cancelado')"
+                  class="btn btn-estado btn-cancelado">
+                   Cancelar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

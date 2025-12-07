@@ -1,0 +1,154 @@
+<!-- BARRA DE ADMINISTRADOR -->
+<mat-toolbar *ngIf="esAdmin()" color="primary" class="main-toolbar" [class.scrolled]="isScrolled">
+  <!-- Logo y título -->
+  <div class="brand">
+    <span class="logo"></span>
+    <span class="title">FutbolShop Admin</span>
+  </div>
+
+  <!-- Menú principal ADMIN -->
+  <nav class="nav-menu">
+    <div class="nav-item" [class.active]="currentRoute === '/'">
+      <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </a>
+    </div>
+
+    <div class="nav-item" [class.active]="currentRoute === '/productos'">
+      <a mat-button routerLink="/productos" routerLinkActive="active">
+        <mat-icon>inventory_2</mat-icon>
+        Productos
+      </a>
+    </div>
+
+    <div class="nav-item" [class.active]="currentRoute === '/usuarios'">
+      <a mat-button routerLink="/usuarios" routerLinkActive="active">
+        <mat-icon>people</mat-icon>
+        Usuarios
+      </a>
+    </div>
+
+    <div class="nav-item" [class.active]="currentRoute === '/pedidos'">
+      <a mat-button routerLink="/pedidos" routerLinkActive="active">
+        <mat-icon>shopping_cart</mat-icon>
+        Pedidos
+      </a>
+    </div>
+
+    <div class="nav-item" [class.active]="currentRoute === '/configuracion/contrasenas'">
+      <a mat-button routerLink="/configuracion/contrasenas" routerLinkActive="active">
+        <mat-icon>password</mat-icon>
+        Contraseñas
+      </a>
+    </div>
+  </nav>
+
+  <!-- Espacio flexible -->
+  <span class="spacer"></span>
+
+  <!-- Usuario y acciones -->
+  <div class="user-actions">
+    <span class="welcome">Hola, {{ obtenerNombreUsuario() || 'Administrador' }}</span>
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>person</mat-icon>
+        Mi Perfil
+      </button>
+      <button mat-menu-item>
+        <mat-icon>settings</mat-icon>
+        Configuración
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon>
+        Cerrar Sesión
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
+
+<!-- BARRA DE CLIENTE -->
+<mat-toolbar *ngIf="esCliente()" color="accent" class="main-toolbar client-toolbar" [class.scrolled]="isScrolled">
+  <!-- Logo y título -->
+  <div class="brand">
+    <span class="logo">⚽</span>
+    <span class="title">FutbolShop</span>
+  </div>
+
+  <!-- Menú principal CLIENTE -->
+  <nav class="nav-menu">
+    <div class="nav-item" [class.active]="currentRoute === '/catalogo'">
+      <a mat-button routerLink="/catalogo" routerLinkActive="active">
+        <mat-icon>store</mat-icon>
+        Catálogo
+      </a>
+    </div>
+
+    <div class="nav-item" [class.active]="currentRoute === '/mis-pedidos'">
+      <a mat-button routerLink="/mis-pedidos" routerLinkActive="active">
+        <mat-icon>shopping_bag</mat-icon>
+        Mis Pedidos
+      </a>
+    </div>
+
+      <div class="nav-item" [class.active]="currentRoute === '/carrito'">
+      <a mat-button routerLink="/carrito" routerLinkActive="active">
+        <mat-icon>shopping_cart</mat-icon>
+        Carrito
+      </a>
+    </div>
+  </nav>
+  <!-- Espacio flexible -->
+  <span class="spacer"></span>
+
+  <!-- Usuario y acciones -->
+  <div class="user-actions">
+    <span class="welcome">Hola, {{ obtenerNombreUsuario() || 'Cliente' }}</span>
+    <button mat-icon-button [matMenuTriggerFor]="clientMenu" class="user-btn">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #clientMenu="matMenu">
+      <button mat-menu-item routerLink="/perfil">
+        <mat-icon>person</mat-icon>
+        Mi Perfil
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon>
+        Cerrar Sesión
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
+
+<!-- BARRA PARA USUARIOS NO LOGUEADOS -->
+<mat-toolbar *ngIf="!estaLogueado()" color="primary" class="main-toolbar guest-toolbar">
+  <div class="brand">
+    <span class="logo">⚽</span>
+    <span class="title">FutbolShop</span>
+  </div>
+
+
+  <span class="spacer"></span>
+
+  <div class="user-actions">
+    <button mat-button routerLink="/login" class="login-btn">
+      <mat-icon>login</mat-icon>
+      Iniciar Sesión
+    </button>
+  </div>
+</mat-toolbar>
+
+<!-- Contenido principal -->
+<main class="main-content" [class.admin-content]="esAdmin()" [class.client-content]="esCliente()">
+  <router-outlet></router-outlet>
+</main>
+
+<button (click)="debugCompleto()" 
+        style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; background: #e74c3c; color: white; border: none; padding: 10px; border-radius: 5px;">
+   Debug
+</button>

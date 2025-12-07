@@ -1,0 +1,44 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Luis",
+      "apellido": "Hernández",
+      "correo": "luis@email.com",
+      "telefono": "5512345678",
+      "ciudad": "CDMX"
+    },
+    {
+      "id": 2,
+      "nombre": "Ana",
+      "apellido": "García",
+      "correo": "ana@email.com",
+      "telefono": "5512345679",
+      "ciudad": "Guadalajara"
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos",
+      "apellido": "López",
+      "correo": "carlos@email.com",
+      "telefono": "5512345680",
+      "ciudad": "Monterrey"
+    },
+    {
+      "id": 4,
+      "nombre": "María",
+      "apellido": "Torres",
+      "correo": "maria@email.com",
+      "telefono": "5512345681",
+      "ciudad": "Puebla"
+    },
+    {
+      "id": 5,
+      "nombre": "Jorge",
+      "apellido": "Ramírez",
+      "correo": "jorge@email.com",
+      "telefono": "5512345682",
+      "ciudad": "Querétaro"
+    }
+  ]
+}

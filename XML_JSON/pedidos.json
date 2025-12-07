@@ -1,0 +1,54 @@
+{
+  "pedidos": [
+    {
+      "id": 1,
+      "cliente_nombre": "Luis",
+      "cliente_apellido": "Hernández",
+      "fecha_pedido": "2025-11-18 16:15:59",
+      "estado": "entregado",
+      "total": 2598.00,
+      "metodo_pago": "tarjeta",
+      "direccion_envio": "Av. Insurgentes 123, CDMX"
+    },
+    {
+      "id": 2,
+      "cliente_nombre": "Ana",
+      "cliente_apellido": "García",
+      "fecha_pedido": "2025-11-18 16:15:59",
+      "estado": "enviado",
+      "total": 1199.00,
+      "metodo_pago": "paypal",
+      "direccion_envio": "Calle Reforma 456, Guadalajara"
+    },
+    {
+      "id": 3,
+      "cliente_nombre": "Carlos",
+      "cliente_apellido": "López",
+      "fecha_pedido": "2025-11-18 16:15:59",
+      "estado": "confirmado",
+      "total": 2798.00,
+      "metodo_pago": "transferencia",
+      "direccion_envio": "Blvd. Díaz Ordaz 789, Monterrey"
+    },
+    {
+      "id": 4,
+      "cliente_nombre": "María",
+      "cliente_apellido": "Torres",
+      "fecha_pedido": "2025-11-18 16:15:59",
+      "estado": "pendiente",
+      "total": 1099.00,
+      "metodo_pago": "tarjeta",
+      "direccion_envio": "Av. Universidad 321, Puebla"
+    },
+    {
+      "id": 5,
+      "cliente_nombre": "Jorge",
+      "cliente_apellido": "Ramírez",
+      "fecha_pedido": "2025-11-18 16:15:59",
+      "estado": "confirmado",
+      "total": 1499.00,
+      "metodo_pago": "efectivo",
+      "direccion_envio": "Calle 5 de Mayo 654, Querétaro"
+    }
+  ]
+}

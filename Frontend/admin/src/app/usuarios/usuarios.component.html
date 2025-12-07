@@ -1,0 +1,82 @@
+<div class="usuarios">
+  <div class="header">
+    <h1>👥 Gestión de Usuarios</h1>
+    <p>Administra los clientes registrados en FutbolShop</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Lista de Usuarios</h3>
+      <span class="badge">{{ usuarios.length }} usuarios</span>
+    </div>
+
+    <div class="card-body">
+      <div *ngIf="cargando" class="loading">
+        <p>🔄 Cargando usuarios...</p>
+      </div>
+
+      <div *ngIf="!cargando && usuarios.length === 0" class="empty-state">
+        <p>📭 No hay usuarios registrados</p>
+      </div>
+
+      <table *ngIf="!cargando && usuarios.length > 0" class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Ciudad</th>
+            <th>Rol</th>
+            <th>Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of usuarios">
+            <td><strong>{{ usuario.id }}</strong></td>
+            <td>
+              <div class="user-info">
+                <div class="avatar">{{ getInicial(usuario.nombre) }}</div>
+                <div>
+                  <div class="name">{{ usuario.nombre }} {{ usuario.apellido }}</div>
+                  <div class="email">{{ usuario.correo }}</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ usuario.correo }}</td>
+            <td>{{ usuario.telefono || 'N/A' }}</td>
+            <td>{{ usuario.ciudad || 'N/A' }}</td>
+            <td>
+              <span [class]="'badge ' + (usuario.rol === 'admin' ? 'badge-admin' : 'badge-cliente')">
+                {{ usuario.rol }}
+              </span>
+            </td>
+            <td>{{ usuario.fecha_registro }}</td>
+            <td>
+              <div class="actions">
+                <button 
+                  *ngIf="usuario.rol === 'cliente'"
+                  (click)="cambiarRol(usuario, 'admin')"
+                  class="btn btn-sm btn-primary">
+                  Hacer Admin
+                </button>
+                <button 
+                  *ngIf="usuario.rol === 'admin'"
+                  (click)="cambiarRol(usuario, 'cliente')"
+                  class="btn btn-sm btn-secondary">
+                  Hacer Cliente
+                </button>
+                <button 
+                  (click)="eliminarUsuario(usuario)"
+                  class="btn btn-sm btn-danger">
+                  🗑️ Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

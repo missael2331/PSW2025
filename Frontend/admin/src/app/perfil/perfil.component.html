@@ -1,0 +1,114 @@
+<div class="perfil-container">
+  <div class="perfil-header">
+    <h1>👤 Mi Perfil</h1>
+    <p>Gestiona tu información personal</p>
+  </div>
+
+  <!-- Mensajes -->
+  <div *ngIf="mensaje" class="mensaje-exito">
+    {{ mensaje }}
+  </div>
+
+  <div *ngIf="mensajeError" class="mensaje-error">
+    {{ mensajeError }}
+  </div>
+
+  <div class="perfil-content">
+    <!-- Foto de perfil -->
+    <div class="foto-section">
+      <div class="foto-container">
+        <img [src]="obtenerFotoPerfil()" alt="Foto de perfil" class="foto-perfil">
+        <div *ngIf="editando" class="foto-actions">
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+          <button (click)="fileInput.click()" class="btn-foto">📷 Cambiar Foto</button>
+          <button (click)="eliminarFoto()" class="btn-eliminar-foto">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información del usuario -->
+    <div class="perfil-section">
+      <h2>Información Personal</h2>
+      
+      <div *ngIf="!editando" class="perfil-info">
+        <div class="info-item">
+          <label>Nombre Completo:</label>
+          <span>{{ obtenerNombreCompleto() || 'No especificado' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Email:</label>
+          <span>{{ usuario.correo || 'No especificado' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Teléfono:</label>
+          <span>{{ usuario.telefono || 'No especificado' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Dirección:</label>
+          <span>{{ usuario.direccion || 'No especificado' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Ciudad:</label>
+          <span>{{ usuario.ciudad || 'No especificado' }}</span>
+        </div>
+      </div>
+
+      <!-- Formulario de edición -->
+      <form *ngIf="editando" (ngSubmit)="guardarPerfil()" class="form-edicion">
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" [(ngModel)]="usuario.nombre" name="nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" [(ngModel)]="usuario.apellido" name="apellido">
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Email</label>
+          <input type="email" id="correo" [(ngModel)]="usuario.correo" name="correo">
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" [(ngModel)]="usuario.telefono" name="telefono">
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <textarea id="direccion" [(ngModel)]="usuario.direccion" name="direccion" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ciudad">Ciudad</label>
+          <input type="text" id="ciudad" [(ngModel)]="usuario.ciudad" name="ciudad">
+        </div>
+      </form>
+    </div>
+
+    <!-- Acciones -->
+    <div class="perfil-actions">
+      <div *ngIf="!editando" class="acciones-normales">
+        <button (click)="editando = true" class="btn-editar">
+          ✏️ Editar Perfil
+        </button>
+        <button (click)="cerrarSesion()" class="btn-cerrar-sesion">
+          🚪 Cerrar Sesión
+        </button>
+        <button (click)="volverAlCatalogo()" class="btn-volver">
+          ← Volver al Catálogo
+        </button>
+      </div>
+
+      <div *ngIf="editando" class="acciones-edicion">
+        <button (click)="guardarPerfil()" [disabled]="guardando" class="btn-guardar">
+          {{ guardando ? '⏳ Guardando...' : '💾 Guardar Cambios' }}
+        </button>
+        <button (click)="cancelarEdicion()" [disabled]="guardando" class="btn-cancelar">
+          ❌ Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

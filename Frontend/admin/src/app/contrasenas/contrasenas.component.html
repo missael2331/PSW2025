@@ -1,0 +1,246 @@
+<div class="contrasenas-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <h1>
+        <mat-icon>password</mat-icon>
+        Gestión de Contraseñas
+      </h1>
+      <p>Administra y controla las contraseñas del sistema</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="generarContrasenaTemporal()">
+      <mat-icon>autorenew</mat-icon>
+      Generar Contraseña
+    </button>
+  </div>
+
+  <!-- Generador de Contraseñas -->
+  <mat-card class="generator-card">
+    <mat-card-header>
+      <mat-card-title>Generador de Contraseñas Seguras</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="generator-controls">
+        <mat-form-field appearance="outline">
+          <mat-label>Longitud</mat-label>
+          <input matInput type="number" [(ngModel)]="longitudContrasena" min="8" max="20">
+        </mat-form-field>
+
+        <div class="checkboxes">
+          <mat-checkbox [(ngModel)]="incluirMayusculas">Incluir Mayúsculas (A-Z)</mat-checkbox>
+          <mat-checkbox [(ngModel)]="incluirNumeros">Incluir Números (0-9)</mat-checkbox>
+          <mat-checkbox [(ngModel)]="incluirSimbolos">Incluir Símbolos (!@#$)</mat-checkbox>
+        </div>
+
+        <button mat-raised-button color="accent" (click)="generarContrasenaTemporal()">
+          <mat-icon>refresh</mat-icon>
+          Generar
+        </button>
+      </div>
+
+      <div *ngIf="contrasenaTemporal" class="password-result">
+        <div class="password-display">
+          <code class="password-text">{{ contrasenaTemporal }}</code>
+          <button mat-icon-button (click)="copiarContrasenaTemporal()" matTooltip="Copiar contraseña">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+        </div>
+        <div class="password-strength">
+          <strong>Fortaleza:</strong>
+          <span [style.color]="evaluarFortaleza(contrasenaTemporal).color">
+            {{ evaluarFortaleza(contrasenaTemporal).nivel }}
+          </span>
+          <div class="strength-bar">
+            <div class="strength-fill" [style.width.%]="evaluarFortaleza(contrasenaTemporal).porcentaje"
+                 [style.background]="evaluarFortaleza(contrasenaTemporal).color"></div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Lista de Usuarios -->
+  <mat-card class="users-card">
+    <mat-card-header>
+      <div class="card-header-content">
+        <mat-card-title>Usuarios del Sistema</mat-card-title>
+        <div class="filters">
+          <mat-form-field appearance="outline">
+            <mat-label>Filtrar por Rol</mat-label>
+            <mat-select [(ngModel)]="filtroRol">
+              <mat-option value="todos">Todos los roles</mat-option>
+              <mat-option value="admin">Administradores</mat-option>
+              <mat-option value="cliente">Clientes</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-slide-toggle [(ngModel)]="mostrarContrasenas" class="toggle">
+            {{ mostrarContrasenas ? 'Ocultar' : 'Mostrar' }} Contraseñas
+          </mat-slide-toggle>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      
+      <div *ngIf="cargando" class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Cargando usuarios...</p>
+      </div>
+
+      <div *ngIf="!cargando && getUsuariosFiltrados().length === 0" class="empty-state">
+        <mat-icon>people_outline</mat-icon>
+        <p>No hay usuarios registrados</p>
+      </div>
+
+      <table *ngIf="!cargando && getUsuariosFiltrados().length > 0" mat-table [dataSource]="getUsuariosFiltrados()" class="users-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let usuario" class="id-cell">{{ usuario.id }}</td>
+        </ng-container>
+
+        <!-- Nombre Column -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Usuario</th>
+          <td mat-cell *matCellDef="let usuario">
+            <div class="user-info">
+              <div class="avatar">{{ usuario.nombre?.charAt(0) }}</div>
+              <div>
+                <div class="name">{{ usuario.nombre }} {{ usuario.apellido }}</div>
+                <div class="email">{{ usuario.correo }}</div>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Correo Column -->
+        <ng-container matColumnDef="correo">
+          <th mat-header-cell *matHeaderCellDef>Correo</th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.correo }}</td>
+        </ng-container>
+
+        <!-- Rol Column -->
+        <ng-container matColumnDef="rol">
+          <th mat-header-cell *matHeaderCellDef>Rol</th>
+          <td mat-cell *matCellDef="let usuario">
+            <span [class]="'badge ' + (usuario.rol === 'admin' ? 'badge-admin' : 'badge-cliente')">
+              {{ usuario.rol }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Contraseña Column -->
+        <ng-container matColumnDef="contrasena">
+          <th mat-header-cell *matHeaderCellDef>Contraseña</th>
+          <td mat-cell *matCellDef="let usuario">
+            <div class="password-cell">
+              <code class="password-display">
+                {{ mostrarContrasenas ? getContrasenaReal(usuario) : getContrasenaEncriptada() }}
+              </code>
+              <button mat-icon-button (click)="copiarContrasena(getContrasenaReal(usuario))" 
+                      matTooltip="Copiar contraseña">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Acciones Column -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let usuario">
+            <div class="actions">
+              <button mat-icon-button color="primary" 
+                      (click)="abrirModalCambioContrasena(usuario)"
+                      matTooltip="Cambiar contraseña">
+                <mat-icon>vpn_key</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" 
+                      (click)="forzarCambioContrasena(usuario)"
+                      matTooltip="Forzar cambio en próximo inicio">
+                <mat-icon>lock_reset</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Modal Cambio de Contraseña -->
+  <div *ngIf="mostrarModal" class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>vpn_key</mat-icon>
+            Cambiar Contraseña
+          </mat-card-title>
+          <button mat-icon-button (click)="cerrarModal()" class="close-btn">
+            <mat-icon>close</mat-icon>
+          </button>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="user-info-modal">
+            <div class="avatar large">{{ usuarioSeleccionado.nombre?.charAt(0) }}</div>
+            <div>
+              <h3>{{ usuarioSeleccionado.nombre }} {{ usuarioSeleccionado.apellido }}</h3>
+              <p>{{ usuarioSeleccionado.correo }}</p>
+              <span [class]="'badge ' + (usuarioSeleccionado.rol === 'admin' ? 'badge-admin' : 'badge-cliente')">
+                {{ usuarioSeleccionado.rol }}
+              </span>
+            </div>
+          </div>
+
+          <form (ngSubmit)="cambiarContrasena()" class="password-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nueva Contraseña</mat-label>
+              <input matInput 
+                     [type]="'password'"
+                     [(ngModel)]="nuevaContrasena" 
+                     name="nuevaContrasena"
+                     placeholder="Ingresa la nueva contraseña"
+                     required
+                     minlength="6">
+              <mat-hint>Mínimo 6 caracteres</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Confirmar Contraseña</mat-label>
+              <input matInput 
+                     [type]="'password'"
+                     [(ngModel)]="confirmarContrasena" 
+                     name="confirmarContrasena"
+                     placeholder="Confirma la nueva contraseña"
+                     required>
+            </mat-form-field>
+
+            <div *ngIf="nuevaContrasena" class="password-strength-modal">
+              <strong>Fortaleza:</strong>
+              <span [style.color]="evaluarFortaleza(nuevaContrasena).color">
+                {{ evaluarFortaleza(nuevaContrasena).nivel }}
+              </span>
+              <div class="strength-bar">
+                <div class="strength-fill" [style.width.%]="evaluarFortaleza(nuevaContrasena).porcentaje"
+                     [style.background]="evaluarFortaleza(nuevaContrasena).color"></div>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button mat-button type="button" (click)="cerrarModal()">Cancelar</button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="!nuevaContrasena || !confirmarContrasena">
+                <mat-icon>save</mat-icon>
+                Cambiar Contraseña
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

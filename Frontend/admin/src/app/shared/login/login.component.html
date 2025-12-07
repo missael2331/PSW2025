@@ -1,0 +1,289 @@
+<div class="login-container">
+  <!-- FORMULARIO DE LOGIN (por defecto visible) -->
+  <mat-card class="login-card" *ngIf="!mostrarFormularioRegistro">
+    <mat-card-header>
+      <mat-card-title>Iniciar Sesión - Tienda Online</mat-card-title>
+      <mat-card-subtitle>Accede a tu cuenta de cliente</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            [(ngModel)]="credentials.correo" 
+            name="correo" 
+            required
+            placeholder="ejemplo@correo.com">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="loginForm.controls['correo']?.errors?.['required']">
+            El correo es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input 
+            matInput 
+            [type]="showPassword ? 'text' : 'password'" 
+            [(ngModel)]="credentials.contrasena" 
+            name="contrasena" 
+            required
+            placeholder="Ingresa tu contraseña">
+          <button 
+            mat-icon-button 
+            matSuffix 
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="'Mostrar contraseña'"
+            [attr.aria-pressed]="showPassword">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.controls['contrasena']?.errors?.['required']">
+            La contraseña es requerida
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Mensaje de error -->
+        <div *ngIf="errorMessage" class="error-message">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Botón de login -->
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          class="full-width login-button"
+          [disabled]="isLoading || !loginForm.valid">
+          <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          <span *ngIf="!isLoading">Iniciar Sesión</span>
+          <span *ngIf="isLoading">Iniciando sesión...</span>
+        </button>
+      </form>
+
+      <!-- Botones de prueba (solo desarrollo) -->
+      <div class="test-buttons" *ngIf="!isLoading">
+        <p class="test-label">Credenciales de prueba:</p>
+        <div class="button-group">
+          <button 
+            mat-stroked-button 
+            color="primary" 
+            type="button"
+            (click)="fillTestCredentials('admin')"
+            class="test-button">
+            <mat-icon>admin_panel_settings</mat-icon>
+            Admin
+          </button>
+          <button 
+            mat-stroked-button 
+            color="accent" 
+            type="button"
+            (click)="fillTestCredentials('cliente')"
+            class="test-button">
+            <mat-icon>person</mat-icon>
+            Cliente
+          </button>
+        </div>
+      </div>
+
+      <!-- Enlace a registro -->
+      <div class="info-section">
+        <mat-divider></mat-divider>
+        <p class="info-text">
+          <mat-icon>info</mat-icon>
+          ¿No tienes cuenta? 
+          <button 
+            mat-button 
+            type="button"
+            (click)="toggleRegistroForm()"
+            class="link-button">
+            Regístrate aquí
+          </button>
+        </p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- FORMULARIO DE REGISTRO (oculto por defecto) -->
+  <mat-card class="login-card" *ngIf="mostrarFormularioRegistro">
+    <mat-card-header>
+      <mat-card-title>Crear Cuenta - Tienda Online</mat-card-title>
+      <mat-card-subtitle>Regístrate como nuevo cliente</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Mensaje de éxito -->
+      <div *ngIf="exitoRegistro" class="success-message">
+        <mat-icon>check_circle</mat-icon>
+        <span>¡Registro exitoso! Redirigiendo...</span>
+      </div>
+
+      <!-- Formulario de registro -->
+      <form (ngSubmit)="onRegistro()" #registroForm="ngForm" *ngIf="!exitoRegistro">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Nombre</mat-label>
+            <input 
+              matInput 
+              [(ngModel)]="registro.nombre" 
+              name="nombre" 
+              required
+              placeholder="Tu nombre">
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="registroForm.controls['nombre']?.errors?.['required']">
+              El nombre es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Apellido</mat-label>
+            <input 
+              matInput 
+              [(ngModel)]="registro.apellido" 
+              name="apellido" 
+              required
+              placeholder="Tu apellido">
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="registroForm.controls['apellido']?.errors?.['required']">
+              El apellido es requerido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            [(ngModel)]="registro.correo" 
+            name="correo" 
+            required
+            placeholder="tu@correo.com">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="registroForm.controls['correo']?.errors?.['required']">
+            El correo es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input 
+            matInput 
+            [type]="showPasswordRegistro ? 'text' : 'password'" 
+            [(ngModel)]="registro.contrasena" 
+            name="contrasena" 
+            required
+            minlength="6"
+            placeholder="Mínimo 6 caracteres">
+          <button 
+            mat-icon-button 
+            matSuffix 
+            type="button"
+            (click)="togglePasswordVisibilityRegistro()"
+            class="toggle-password">
+            <mat-icon>{{ showPasswordRegistro ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="registroForm.controls['contrasena']?.errors?.['required']">
+            La contraseña es requerida
+          </mat-error>
+          <mat-error *ngIf="registroForm.controls['contrasena']?.errors?.['minlength']">
+            Mínimo 6 caracteres
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmar contraseña</mat-label>
+          <input 
+            matInput 
+            [type]="showPasswordRegistro ? 'text' : 'password'" 
+            [(ngModel)]="registro.confirmarContrasena" 
+            name="confirmarContrasena" 
+            required
+            placeholder="Repite tu contraseña">
+          <mat-icon matSuffix>lock</mat-icon>
+          <mat-error *ngIf="registroForm.controls['confirmarContrasena']?.errors?.['required']">
+            Confirma tu contraseña
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Teléfono (opcional)</mat-label>
+          <input 
+            matInput 
+            [(ngModel)]="registro.telefono" 
+            name="telefono"
+            placeholder="Tu número de teléfono">
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Dirección (opcional)</mat-label>
+          <input 
+            matInput 
+            [(ngModel)]="registro.direccion" 
+            name="direccion"
+            placeholder="Tu dirección completa">
+          <mat-icon matSuffix>location_on</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ciudad (opcional)</mat-label>
+          <input 
+            matInput 
+            [(ngModel)]="registro.ciudad" 
+            name="ciudad"
+            placeholder="Tu ciudad">
+          <mat-icon matSuffix>place</mat-icon>
+        </mat-form-field>
+
+        <!-- Mensaje de error -->
+        <div *ngIf="errorRegistro" class="error-message">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorRegistro }}</span>
+        </div>
+
+        <!-- Botones -->
+        <div class="button-group-registro">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit" 
+            class="button-registro"
+            [disabled]="isLoading || !registroForm.valid">
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+            <span *ngIf="!isLoading">Registrarse</span>
+            <span *ngIf="isLoading">Registrando...</span>
+          </button>
+
+          <button 
+            mat-stroked-button 
+            type="button"
+            (click)="toggleRegistroForm()"
+            [disabled]="isLoading"
+            class="button-cancel">
+            Cancelar
+          </button>
+        </div>
+      </form>
+
+      <!-- Enlace a login -->
+      <div class="info-section">
+        <mat-divider></mat-divider>
+        <p class="info-text">
+          ¿Ya tienes cuenta?
+          <button 
+            mat-button 
+            type="button"
+            (click)="toggleRegistroForm()"
+            class="link-button">
+            Inicia sesión
+          </button>
+        </p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

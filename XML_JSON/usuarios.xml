@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<usuarios>
+  <usuario>
+    <id>1</id>
+    <nombre>Luis</nombre>
+    <apellido>Hernández</apellido>
+    <correo>luis@email.com</correo>
+    <telefono>5512345678</telefono>
+    <ciudad>CDMX</ciudad>
+  </usuario>
+  <usuario>
+    <id>2</id>
+    <nombre>Ana</nombre>
+    <apellido>García</apellido>
+    <correo>ana@email.com</correo>
+    <telefono>5512345679</telefono>
+    <ciudad>Guadalajara</ciudad>
+  </usuario>
+  <usuario>
+    <id>3</id>
+    <nombre>Carlos</nombre>
+    <apellido>López</apellido>
+    <correo>carlos@email.com</correo>
+    <telefono>5512345680</telefono>
+    <ciudad>Monterrey</ciudad>
+  </usuario>
+  <usuario>
+    <id>4</id>
+    <nombre>María</nombre>
+    <apellido>Torres</apellido>
+    <correo>maria@email.com</correo>
+    <telefono>5512345681</telefono>
+    <ciudad>Puebla</ciudad>
+  </usuario>
+  <usuario>
+    <id>5</id>
+    <nombre>Jorge</nombre>
+    <apellido>Ramírez</apellido>
+    <correo>jorge@email.com</correo>
+    <telefono>5512345682</telefono>
+    <ciudad>Querétaro</ciudad>
+  </usuario>
+</usuarios>

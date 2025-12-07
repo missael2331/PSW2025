@@ -1,0 +1,69 @@
+2025-12-01 23:26:51 === INICIO ===
+2025-12-01 23:26:51 - Headers
+2025-12-01 23:26:51 - Headers enviados
+2025-12-01 23:26:51 === INICIO ===
+2025-12-01 23:26:51 - Headers
+2025-12-01 23:26:51 - Headers enviados
+2025-12-01 23:26:51 - Método POST detectado
+2025-12-01 23:26:51 - Input recibido: {"correo":"test@test.com","contrase�a":"123456"}
+2025-12-01 23:26:51 - Error: JSON inválido
+2025-12-01 23:26:52 === INICIO ===
+2025-12-01 23:26:52 - Headers
+2025-12-01 23:26:52 - Headers enviados
+2025-12-01 23:26:52 - Método POST detectado
+2025-12-01 23:26:52 - Input recibido: {correo:curl@test.com,contraseña:test}
+2025-12-01 23:26:52 - Error: JSON inválido
+2025-12-01 23:29:20 === INICIO ===
+2025-12-01 23:29:20 - Headers
+2025-12-01 23:29:20 - Headers enviados
+2025-12-01 23:29:21 === INICIO ===
+2025-12-01 23:29:21 - Headers
+2025-12-01 23:29:21 - Headers enviados
+2025-12-01 23:29:21 - Método POST detectado
+2025-12-01 23:29:21 - Input recibido: {"correo":"test@test.com","contrase�a":"123456"}
+2025-12-01 23:29:21 - Error: JSON inválido
+2025-12-01 23:30:23 === INICIO ===
+2025-12-01 23:30:23 - Headers
+2025-12-01 23:30:23 - Headers enviados
+2025-12-01 23:30:24 === INICIO ===
+2025-12-01 23:30:24 - Headers
+2025-12-01 23:30:24 - Headers enviados
+2025-12-01 23:30:24 - Método POST detectado
+2025-12-01 23:30:24 - Input recibido: {"correo":"test@test.com","contrase�a":"mipassword123"}
+2025-12-01 23:30:24 - Error: JSON inválido
+2025-12-01 23:30:28 === INICIO ===
+2025-12-01 23:30:28 - Headers
+2025-12-01 23:30:28 - Headers enviados
+2025-12-01 23:30:28 - Método POST detectado
+2025-12-01 23:30:28 - Input recibido: {correo:curl@test.com,contraseña:test}
+2025-12-01 23:30:28 - Error: JSON inválido
+2025-12-01 23:31:29 === INICIO ===
+2025-12-01 23:31:29 - Headers
+2025-12-01 23:31:29 - Headers enviados
+2025-12-01 23:31:29 - Método POST detectado
+2025-12-01 23:31:29 - Input recibido: {"correo":"usuario@real.com","contrase�a":"miclave123"}
+2025-12-01 23:31:29 - Error: JSON inválido
+2025-12-01 23:31:29 === INICIO ===
+2025-12-01 23:31:29 - Headers
+2025-12-01 23:31:29 - Headers enviados
+2025-12-01 23:31:29 - Método POST detectado
+2025-12-01 23:31:29 - Input recibido: {"contrase�a":"password123","correo":"otro@usuario.com"}
+2025-12-01 23:31:29 - Error: JSON inválido
+2025-12-01 23:31:37 === INICIO ===
+2025-12-01 23:31:37 - Headers
+2025-12-01 23:31:37 - Headers enviados
+2025-12-01 23:31:37 - Método POST detectado
+2025-12-01 23:31:37 - Input recibido: {"correo":"curl@test.com","contraseña":"test123"}
+2025-12-01 23:31:37 - JSON decodificado: Array
+(
+    [correo] => curl@test.com
+    [contraseña] => test123
+)
+
+2025-12-01 23:31:37 - Respuesta enviada
+2025-12-01 23:31:37 === INICIO ===
+2025-12-01 23:31:37 - Headers
+2025-12-01 23:31:37 - Headers enviados
+2025-12-01 23:31:37 - Método POST detectado
+2025-12-01 23:31:37 - Input recibido: {correo:curl@ejemplo.com,contraseña:abc123}
+2025-12-01 23:31:37 - Error: JSON inválido

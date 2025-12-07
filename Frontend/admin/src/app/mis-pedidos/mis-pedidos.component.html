@@ -1,0 +1,80 @@
+<!-- mis-pedidos/mis-pedidos.component.html -->
+<div class="mis-pedidos-container">
+  <div class="pedidos-header">
+    <h1>📦 Mis Pedidos</h1>
+    <p>Historial de todos tus pedidos realizados</p>
+  </div>
+
+  <!-- Verificación de autenticación -->
+  <div *ngIf="!usuarioId" class="no-autenticado">
+    <h2>🔐 Inicia sesión para ver tus pedidos</h2>
+    <p>Necesitas estar logueado para acceder a tu historial de pedidos.</p>
+    <button (click)="router.navigate(['/login'])" class="btn-login">
+      Iniciar Sesión
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-state">
+    <p>🔄 Cargando tus pedidos...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage && !isLoading" class="error-state">
+    <p>❌ {{ errorMessage }}</p>
+    <button (click)="recargarPedidos()">Reintentar</button>
+  </div>
+
+  <!-- Pedidos vacíos -->
+  <div *ngIf="!isLoading && !errorMessage && pedidos.length === 0" class="pedidos-vacios">
+    <h2>😔 No tienes pedidos realizados</h2>
+    <p>Aún no has realizado ningún pedido en nuestra tienda.</p>
+    <button (click)="volverAlCatalogo()" class="btn-comprar">
+      🛍️ Ir a Comprar
+    </button>
+  </div>
+
+  <!-- Lista de pedidos -->
+  <div *ngIf="!isLoading && !errorMessage && pedidos.length > 0" class="lista-pedidos">
+    <div class="pedidos-info">
+      <p>📊 Mostrando {{ pedidos.length }} pedidos realizados</p>
+      <button (click)="recargarPedidos()" class="btn-actualizar">
+        🔄 Actualizar
+      </button>
+    </div>
+
+    <div *ngFor="let pedido of pedidos" class="pedido-card">
+      <div class="pedido-header">
+        <div class="pedido-info">
+          <h3>Pedido #{{ pedido.id }}</h3>
+          <span class="pedido-fecha">{{ formatearFecha(pedido.fecha_pedido) }}</span>
+        </div>
+        <div class="pedido-estado" [style.background-color]="obtenerColorEstado(pedido.estado)">
+          <span class="estado-icono">{{ obtenerIconoEstado(pedido.estado) }}</span>
+          <span class="estado-texto">{{ pedido.estado | titlecase }}</span>
+        </div>
+      </div>
+
+      <div class="pedido-detalles">
+        <div class="detalle-item">
+          <label>Total:</label>
+          <span class="pedido-total">{{ formatearMoneda(pedido.total) }}</span>
+        </div>
+        <div class="detalle-item">
+          <label>Método de pago:</label>
+          <span>{{ pedido.metodo_pago | titlecase }}</span>
+        </div>
+        <div class="detalle-item">
+          <label>Dirección de envío:</label>
+          <span class="direccion">{{ pedido.direccion_envio }}</span>
+        </div>
+      </div>
+
+      <div class="pedido-actions">
+        <button (click)="verDetallePedido(pedido.id)" class="btn-detalle">
+          🔍 Ver Detalle
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

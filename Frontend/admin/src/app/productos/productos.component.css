@@ -1,0 +1,245 @@
+.productos-container {
+  padding: 24px;
+  background: #f8f9fa;
+  min-height: calc(100vh - 64px);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.header h1 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 4px 0 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Encabezados de tabla */
+.mat-header-cell {
+  background: #3f51b5;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 16px;
+  border-bottom: 2px solid #2c387e;
+}
+
+/* Celdas de tabla */
+.mat-cell {
+  padding: 16px;
+  border-bottom: 1px solid #eef2f7;
+  color: #2c3e50;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Estilos para imágenes - AJUSTADAS */
+.producto-imagen {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.imagen-producto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  padding: 2px;
+}
+
+.sin-imagen {
+  width: 100%;
+  height: 100%;
+  background: #f5f5f5;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 10px;
+  border: 1px dashed #ddd;
+}
+
+.sin-imagen mat-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
+  color: #bbb;
+}
+
+/* Información del producto */
+.producto-info strong {
+  display: block;
+  color: #2c3e50;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.producto-info small {
+  color: #666;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+/* Detalles del producto */
+.producto-detalles {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.talla, .tipo, .color {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.talla {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.tipo {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.color {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+/* Precio */
+.precio {
+  font-weight: 600;
+  color: #3f51b5;
+  font-size: 15px;
+}
+
+/* Estados de stock */
+.stock-bajo {
+  color: #f44336;
+  font-weight: 600;
+  background: #ffebee;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.stock-medio {
+  color: #ff9800;
+  font-weight: 600;
+  background: #fff3e0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.stock-alto {
+  color: #4caf50;
+  font-weight: 600;
+  background: #e8f5e8;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Filas alternadas */
+.mat-row:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.mat-row:hover {
+  background: #e3f2fd;
+  transition: background 0.2s ease;
+}
+
+/* Botones de acción */
+.mat-icon-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  margin: 0 2px;
+  transition: all 0.2s ease;
+}
+
+.mat-icon-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Botón primario */
+.mat-raised-button {
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 44px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: 0 2px 8px rgba(63, 81, 181, 0.2);
+  transition: all 0.2s ease;
+}
+
+.mat-raised-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(63, 81, 181, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .productos-container {
+    padding: 16px;
+  }
+  
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .mat-header-cell,
+  .mat-cell {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+  
+  .producto-imagen {
+    width: 50px;
+    height: 50px;
+  }
+}

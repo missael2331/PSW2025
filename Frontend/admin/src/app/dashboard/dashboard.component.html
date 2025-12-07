@@ -1,0 +1,235 @@
+<div class="dashboard">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <h1>📊 Dashboard - FutbolShop Admin</h1>
+      <p>Resumen general y estadísticas en tiempo real</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="recargarDatos()" [disabled]="cargando">
+        <mat-icon>refresh</mat-icon>
+        {{ cargando ? 'Actualizando...' : 'Actualizar' }}
+      </button>
+      <div class="last-update">
+        <small>Última actualización: {{ formatearFecha(ultimaActualizacion) }}</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="cargando" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <h3>Cargando estadísticas...</h3>
+    <p>Obteniendo datos en tiempo real del sistema</p>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div *ngIf="!cargando" class="dashboard-content">
+    
+    <!-- Estadísticas Principales -->
+    <div class="stats-section">
+      <h2 class="section-title">📈 Métricas Principales</h2>
+      <div class="stats-grid">
+        
+        <!-- Productos -->
+        <mat-card class="stat-card primary">
+          <div class="stat-content">
+            <div class="stat-icon">👕</div>
+            <div class="stat-info">
+              <h3>{{ formatearNumero(totalProductos) }}</h3>
+              <p>Total Productos</p>
+              <div class="stat-meta">
+                <span class="stat-badge" [class.warning]="productosBajoStock > 0">
+                  {{ productosBajoStock }} bajo stock
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <!-- Usuarios -->
+        <mat-card class="stat-card success">
+          <div class="stat-content">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3>{{ formatearNumero(totalUsuarios) }}</h3>
+              <p>Usuarios Registrados</p>
+              <div class="stat-meta">
+                <span class="stat-badge success">
+                  +{{ usuariosNuevosMes }} este mes
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <!-- Pedidos -->
+        <mat-card class="stat-card warning">
+          <div class="stat-content">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <h3>{{ formatearNumero(totalPedidos) }}</h3>
+              <p>Pedidos Totales</p>
+              <div class="stat-meta">
+                <span class="stat-badge warning">
+                  {{ pedidosPendientes }} pendientes
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <!-- Ingresos -->
+        <mat-card class="stat-card info">
+          <div class="stat-content">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h3>{{ formatearMoneda(ingresosTotales) }}</h3>
+              <p>Ingresos Totales</p>
+              <div class="stat-meta">
+                <span class="stat-trend positive">
+                  ↗ {{ getVariacionMesAnterior() }}% vs mes anterior
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+      </div>
+    </div>
+
+    <!-- Estadísticas Secundarias -->
+    <div class="secondary-stats">
+      <div class="stats-row">
+        
+        <!-- Métricas de Rendimiento -->
+        <mat-card class="metric-card">
+          <mat-card-header>
+            <mat-card-title>🎯 Métricas de Rendimiento</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">{{ formatearMoneda(getValorPedidoPromedio()) }}</div>
+                <div class="metric-label">Valor promedio por pedido</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">{{ formatearPorcentaje(getTasaConversion()) }}</div>
+                <div class="metric-label">Tasa de conversión</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">{{ pedidosEntregados }}</div>
+                <div class="metric-label">Pedidos entregados</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">{{ productosBajoStock }}</div>
+                <div class="metric-label">Productos con stock bajo</div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Estados de Pedidos -->
+        <mat-card class="status-card">
+          <mat-card-header>
+            <mat-card-title>📋 Estados de Pedidos</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="status-list">
+              <div *ngFor="let estado of estadosPedidos" class="status-item">
+                <div class="status-info">
+                  <span class="status-icon" [style.color]="getColorEstado(estado.estado)">
+                    {{ getIconoEstado(estado.estado) }}
+                  </span>
+                  <span class="status-label">{{ estado.estado | titlecase }}</span>
+                </div>
+                <div class="status-stats">
+                  <span class="status-count">{{ estado.cantidad }}</span>
+                  <span class="status-percentage">({{ estado.porcentaje.toFixed(1) }}%)</span>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    </div>
+
+    <!-- Productos Populares -->
+    <div class="popular-products">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>🏆 Productos Más Populares</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="productosPopulares.length === 0" class="empty-state">
+            <p>No hay datos de productos populares disponibles</p>
+          </div>
+          <div *ngIf="productosPopulares.length > 0" class="products-list">
+            <div *ngFor="let producto of productosPopulares; let i = index" class="product-item">
+              <div class="product-rank">#{{ i + 1 }}</div>
+              <div class="product-info">
+                <div class="product-name">{{ producto.nombre }}</div>
+                <div class="product-meta">
+                  <span class="product-price">{{ formatearMoneda(producto.precio) }}</span>
+                  <span class="product-stock" [class.low]="producto.stock < 10">
+                    {{ producto.stock }} en stock
+                  </span>
+                </div>
+              </div>
+              <div class="product-rating">
+                <span class="rating-stars">⭐</span>
+                <span class="rating-value">{{ producto.rating || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <div class="quick-actions">
+      <h2 class="section-title">⚡ Acciones Rápidas</h2>
+      <div class="actions-grid">
+        
+        <div class="action-card" routerLink="/productos">
+          <div class="action-icon">📦</div>
+          <div class="action-content">
+            <h4>Gestionar Productos</h4>
+            <p>Agregar, editar o eliminar productos del catálogo</p>
+          </div>
+          <mat-icon class="action-arrow">arrow_forward</mat-icon>
+        </div>
+
+        <div class="action-card" routerLink="/usuarios">
+          <div class="action-icon">👥</div>
+          <div class="action-content">
+            <h4>Administrar Usuarios</h4>
+            <p>Gestionar clientes y permisos de administración</p>
+          </div>
+          <mat-icon class="action-arrow">arrow_forward</mat-icon>
+        </div>
+
+        <div class="action-card" routerLink="/pedidos">
+          <div class="action-icon">🛒</div>
+          <div class="action-content">
+            <h4>Ver Pedidos</h4>
+            <p>Revisar y gestionar órdenes de compra</p>
+          </div>
+          <mat-icon class="action-arrow">arrow_forward</mat-icon>
+        </div>
+
+        <div class="action-card" routerLink="/configuracion/contrasenas">
+          <div class="action-icon">🔐</div>
+          <div class="action-content">
+            <h4>Gestión de Contraseñas</h4>
+            <p>Administrar seguridad y acceso al sistema</p>
+          </div>
+          <mat-icon class="action-arrow">arrow_forward</mat-icon>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

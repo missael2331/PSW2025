@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<productos>
+  <producto>
+    <id>1</id>
+    <nombre>Camiseta Real Madrid Local</nombre>
+    <precio>1299.00</precio>
+    <stock>25</stock>
+    <descripcion>Camiseta local Real Madrid temporada 2023-2024. Material de alta calidad.</descripcion>
+    <talla>M</talla>
+    <estado>disponible</estado>
+  </producto>
+  <producto>
+    <id>2</id>
+    <nombre>Camiseta Barcelona Visitante</nombre>
+    <precio>1199.00</precio>
+    <stock>20</stock>
+    <descripcion>Camiseta visitante Barcelona edición especial. Diseño único.</descripcion>
+    <talla>L</talla>
+    <estado>disponible</estado>
+  </producto>
+  <producto>
+    <id>3</id>
+    <nombre>Camiseta Manchester United</nombre>
+    <precio>1399.00</precio>
+    <stock>15</stock>
+    <descripcion>Camiseta local Manchester United. Tradición y estilo.</descripcion>
+    <talla>S</talla>
+    <estado>disponible</estado>
+  </producto>
+  <producto>
+    <id>4</id>
+    <nombre>Camiseta Juventus Local</nombre>
+    <precio>1099.00</precio>
+    <stock>30</stock>
+    <descripcion>Camiseta local Juventus temporada 2023-2024. Elegancia italiana.</descripcion>
+    <talla>XL</talla>
+    <estado>disponible</estado>
+  </producto>
+  <producto>
+    <id>5</id>
+    <nombre>Camiseta Bayern Munich Tercera</nombre>
+    <precio>1499.00</precio>
+    <stock>10</stock>
+    <descripcion>Camiseta tercera Bayern Munich edición especial. Diseño exclusivo.</descripcion>
+    <talla>M</talla>
+    <estado>disponible</estado>
+  </producto>
+</productos>

@@ -1,0 +1,256 @@
+/* perfil/perfil.component.css */
+.perfil-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.perfil-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.perfil-header h1 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.perfil-header p {
+  color: #666;
+  font-size: 1.1em;
+}
+
+.mensaje-exito {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #c3e6cb;
+}
+
+.mensaje-error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.perfil-content {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+.foto-section {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #eee;
+}
+
+.foto-perfil {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #3498db;
+  margin-bottom: 15px;
+}
+
+.foto-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-foto, .btn-eliminar-foto {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.btn-foto {
+  background: #3498db;
+  color: white;
+}
+
+.btn-foto:hover {
+  background: #2980b9;
+}
+
+.btn-eliminar-foto {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-eliminar-foto:hover {
+  background: #c0392b;
+}
+
+.perfil-section h2 {
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.perfil-info {
+  display: grid;
+  gap: 15px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.info-item label {
+  font-weight: bold;
+  color: #666;
+  min-width: 120px;
+}
+
+.info-item span {
+  color: #333;
+  text-align: right;
+  flex: 1;
+}
+
+.form-edicion {
+  display: grid;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.form-group input, .form-group textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.perfil-actions {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.acciones-normales, .acciones-edicion {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-editar, .btn-cerrar-sesion, .btn-volver, .btn-guardar, .btn-cancelar {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.btn-editar {
+  background: #3498db;
+  color: white;
+}
+
+.btn-editar:hover {
+  background: #2980b9;
+}
+
+.btn-cerrar-sesion {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-cerrar-sesion:hover {
+  background: #c0392b;
+}
+
+.btn-volver {
+  background: #95a5a6;
+  color: white;
+}
+
+.btn-volver:hover {
+  background: #7f8c8d;
+}
+
+.btn-guardar {
+  background: #27ae60;
+  color: white;
+}
+
+.btn-guardar:hover:not(:disabled) {
+  background: #219a52;
+}
+
+.btn-guardar:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background: #e67e22;
+  color: white;
+}
+
+.btn-cancelar:hover:not(:disabled) {
+  background: #d35400;
+}
+
+.btn-cancelar:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .perfil-container {
+    padding: 10px;
+  }
+  
+  .perfil-content {
+    padding: 20px;
+  }
+  
+  .acciones-normales, .acciones-edicion {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .info-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .info-item label, .info-item span {
+    text-align: left;
+  }
+}

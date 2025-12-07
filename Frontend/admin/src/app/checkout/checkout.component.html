@@ -1,0 +1,126 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <h1>📋 Finalizar Compra</h1>
+    <p>Completa tu información para procesar el pedido</p>
+  </div>
+
+  <div class="checkout-content">
+    <!-- Resumen del Pedido -->
+    <div class="resumen-pedido">
+      <h2>Resumen de tu Pedido</h2>
+      <div class="items-list">
+        <div *ngFor="let item of carritoItems" class="item-checkout">
+          <img [src]="'http://localhost/uploads/' + item.imagen" [alt]="item.nombre" class="item-imagen">
+          <div class="item-info">
+            <h4>{{ item.nombre }}</h4>
+            <p class="item-marca">{{ item.marca }}</p>
+            <div class="controles-cantidad">
+              <button (click)="actualizarCantidad(item.id, item.cantidad - 1)" class="btn-cantidad">-</button>
+              <span class="cantidad">{{ item.cantidad }}</span>
+              <button (click)="actualizarCantidad(item.id, item.cantidad + 1)" class="btn-cantidad">+</button>
+            </div>
+          </div>
+          <div class="item-precios">
+            <p class="precio-unitario">{{ item.precio | currency:'USD' }}</p>
+            <p class="subtotal">{{ (item.precio * item.cantidad) | currency:'USD' }}</p>
+          </div>
+          <button (click)="eliminarItem(item.id)" class="btn-eliminar" title="Eliminar producto">
+            🗑️
+          </button>
+        </div>
+      </div>
+
+      <div class="resumen-total">
+        <div class="total-line">
+          <span>Subtotal:</span>
+          <span>{{ total | currency:'USD' }}</span>
+        </div>
+        <div class="total-line">
+          <span>Envío:</span>
+          <span>Gratis</span>
+        </div>
+        <div class="total-line total-final">
+          <strong>Total:</strong>
+          <strong>{{ total | currency:'USD' }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario de Envío -->
+    <div class="formulario-envio">
+      <h2>Información de Envío</h2>
+      
+      <form (ngSubmit)="confirmarPedido()" #checkoutForm="ngForm" class="envio-form">
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input 
+            type="text" 
+            id="nombre"
+            [(ngModel)]="datosEnvio.nombre" 
+            name="nombre" 
+            required
+            placeholder="Tu nombre completo">
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección *</label>
+          <input 
+            type="text" 
+            id="direccion"
+            [(ngModel)]="datosEnvio.direccion" 
+            name="direccion" 
+            required
+            placeholder="Calle, número, colonia">
+        </div>
+
+        <div class="form-group">
+          <label for="ciudad">Ciudad *</label>
+          <input 
+            type="text" 
+            id="ciudad"
+            [(ngModel)]="datosEnvio.ciudad" 
+            name="ciudad" 
+            required
+            placeholder="Tu ciudad">
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono *</label>
+          <input 
+            type="tel" 
+            id="telefono"
+            [(ngModel)]="datosEnvio.telefono" 
+            name="telefono" 
+            required
+            placeholder="Número de contacto">
+        </div>
+
+        <div class="form-group">
+          <label for="notas">Notas adicionales (opcional)</label>
+          <textarea 
+            id="notas"
+            [(ngModel)]="datosEnvio.notas" 
+            name="notas" 
+            rows="3"
+            placeholder="Instrucciones especiales para la entrega..."></textarea>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div *ngIf="mensajeError" class="error-message">
+          ⚠️ {{ mensajeError }}
+        </div>
+
+        <!-- Acciones -->
+        <div class="acciones-checkout">
+          <button type="button" (click)="volverAlCarrito()" class="btn-volver" [disabled]="procesando">
+            ← Volver al Carrito
+          </button>
+          <button type="submit" [disabled]="!checkoutForm.valid || procesando || carritoItems.length === 0" class="btn-confirmar">
+            <span *ngIf="!procesando">✅ Confirmar Pedido</span>
+            <span *ngIf="procesando">⏳ Procesando...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

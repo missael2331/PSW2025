@@ -1,0 +1,67 @@
+<!-- catalogo.component.html -->
+<div class="catalogo-container">
+  <div class="catalogo-header">
+    <h1>⚽ Catálogo de Productos</h1>
+    <p>Encuentra las mejores camisetas y productos de fútbol</p>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-state">
+    <p>🔄 Cargando productos...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage && !isLoading" class="error-state">
+    <p>❌ {{ errorMessage }}</p>
+    <button (click)="cargarProductos()">Reintentar</button>
+  </div>
+
+  <!-- Contador de productos -->
+  <div *ngIf="!isLoading && !errorMessage" class="productos-info">
+    <p>📊 Mostrando {{ productos.length }} productos disponibles</p>
+  </div>
+
+  <!-- Grid de productos -->
+  <div *ngIf="!isLoading && !errorMessage" class="productos-grid">
+    <div *ngFor="let producto of productos" class="producto-card">
+      <div class="producto-imagen">
+        <img [src]="producto.imagen_url" 
+             [alt]="producto.nombre"
+             (error)="producto.imagen_url = 'assets/default-product.png'">
+      </div>
+      
+      <div class="producto-info">
+        <h3>{{ producto.nombre }}</h3>
+        <p class="producto-equipo" *ngIf="producto.equipo_nombre">
+          {{ producto.equipo_nombre }} • {{ producto.liga_nombre }}
+        </p>
+        <p class="producto-descripcion">{{ producto.descripcion }}</p>
+        <p class="producto-precio">💵 {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}</p>
+        <p class="producto-existencia" 
+           [class.sin-existencia]="producto.existencia === 0">
+          📦 {{ producto.existencia }} disponibles
+        </p>
+        
+        <div class="producto-actions">
+          <button 
+            (click)="agregarAlCarrito(producto)"
+            [disabled]="producto.existencia === 0"
+            class="btn-agregar">
+            🛒 Agregar al Carrito
+          </button>
+          <button 
+            (click)="verDetalle(producto)"
+            class="btn-detalle">
+            🔍 Ver Detalle
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje cuando no hay productos -->
+  <div *ngIf="!isLoading && !errorMessage && productos.length === 0" class="no-products">
+    <p>😔 No hay productos disponibles en este momento</p>
+    <p>Intenta más tarde o contacta al administrador</p>
+  </div>
+</div>

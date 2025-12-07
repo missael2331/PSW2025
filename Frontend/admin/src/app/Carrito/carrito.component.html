@@ -1,0 +1,98 @@
+<!-- carrito.component.html -->
+<div class="carrito-container">
+  <div class="carrito-header">
+    <h1>🛒 Mi Carrito de Compras</h1>
+    <p>Bienvenido, {{ obtenerNombreUsuario() }}</p>
+  </div>
+
+  <!-- Verificación de autenticación -->
+  <div *ngIf="!estaLogueado()" class="no-autenticado">
+    <h2>🔐 Inicia sesión para ver tu carrito</h2>
+    <p>Necesitas estar logueado para acceder al carrito de compras.</p>
+    <button (click)="irALogin()" class="btn-login">
+      Iniciar Sesión
+    </button>
+  </div>
+
+  <!-- Carrito vacío -->
+  <div *ngIf="estaLogueado() && itemsCarrito.length === 0 && !isLoading" class="carrito-vacio">
+    <h2>😔 Tu carrito está vacío</h2>
+    <p>No hay productos en tu carrito de compras.</p>
+    <button (click)="seguirComprando()" class="btn-comprar">
+      🛍️ Seguir Comprando
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-state">
+    <p>🔄 Cargando tu carrito...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage && !isLoading" class="error-state">
+    <p>❌ {{ errorMessage }}</p>
+    <button (click)="cargarCarrito()">Reintentar</button>
+  </div>
+
+  <!-- Carrito con productos -->
+  <div *ngIf="estaLogueado() && itemsCarrito.length > 0 && !isLoading" class="carrito-contenido">
+    <div class="items-carrito">
+      <h2>Tus Productos ({{ itemsCarrito.length }})</h2>
+      
+      <div *ngFor="let item of itemsCarrito" class="item-carrito">
+        <div class="item-imagen">
+          <img [src]="item.imagen_url" [alt]="item.nombre"
+               (error)="item.imagen_url = 'assets/default-product.png'">
+        </div>
+        
+        <div class="item-info">
+          <h3>{{ item.nombre }}</h3>
+          <p class="item-precio">Precio unitario: ${{ item.precio }}</p>
+          
+          <div class="item-cantidad">
+            <label>Cantidad:</label>
+            <button (click)="actualizarCantidad(item.producto_id, item.cantidad - 1)">-</button>
+            <span>{{ item.cantidad }}</span>
+            <button (click)="actualizarCantidad(item.producto_id, item.cantidad + 1)">+</button>
+          </div>
+          
+          <p class="item-subtotal">Subtotal: ${{ item.subtotal }}</p>
+        </div>
+        
+        <button (click)="eliminarDelCarrito(item.producto_id)" class="btn-eliminar">
+          🗑️ Eliminar
+        </button>
+      </div>
+    </div>
+
+    <!-- Resumen del pedido -->
+    <div class="resumen-pedido">
+      <h2>📋 Resumen del Pedido</h2>
+      
+      <div class="resumen-detalles">
+        <div class="resumen-linea">
+          <span>Productos ({{ itemsCarrito.length }})</span>
+          <span>${{ totalCarrito }}</span>
+        </div>
+        
+        <div class="resumen-linea">
+          <span>Envío</span>
+          <span>$0.00</span>
+        </div>
+        
+        <div class="resumen-linea total">
+          <strong>Total</strong>
+          <strong>${{ totalCarrito }}</strong>
+        </div>
+      </div>
+
+      <button (click)="procederPago()" class="btn-pagar">
+        💳 Proceder al Pago
+      </button>
+      
+      <button (click)="seguirComprando()" class="btn-seguir-comprando">
+        🛍️ Seguir Comprando
+      </button>
+    </div>
+  </div>
+</div>
